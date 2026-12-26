@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F0F7FA">
+
+    <!-- MAIN SCROLLABLE CONTENT -->
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <!-- HEADER -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:text="‹"
+                    android:textSize="36sp"
+                    android:textColor="#172B40"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Settings"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#172B40"/>
+
+                <TextView
+                    android:layout_width="35dp"
+                    android:layout_height="wrap_content"
+                    android:text="⋮"
+                    android:textSize="28sp"
+                    android:gravity="center"
+                    android:textColor="#172B40"/>
+
+            </LinearLayout>
+
+
+            <!-- PROFILE CARD -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:background="@drawable/bg_loading_medicine">
+
+                <TextView
+                    android:layout_width="55dp"
+                    android:layout_height="55dp"
+                    android:gravity="center"
+                    android:text="●"
+                    android:textSize="36sp"
+                    android:textColor="#009688"
+                    android:background="#DDF5F1"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kalyani Marathe"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#172B40"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="kalyani28@gmail.com"
+                        android:textSize="12sp"
+                        android:textColor="#687680"/>
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="90dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="Edit Profile"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#008F83"
+                    android:background="@drawable/bg_settings_outline"/>
+
+            </LinearLayout>
+
+
+            <!-- PREFERENCES HEADING -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Preferences"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#172B40"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="6dp"/>
+
+
+            <!-- PREFERENCES CARD -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_loading_medicine"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp">
+
+                <!-- Notifications -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="49dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="wrap_content"
+                        android:text="♧"
+                        android:textSize="28sp"
+                        android:gravity="center"
+                        android:textColor="#009688"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:text="Notifications"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#172B40"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:text="Get alerts about interactions"
+                            android:textSize="11sp"
+                            android:textColor="#687680"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:text="›"
+                        android:textSize="27sp"
+                        android:textColor="#687680"
+                        android:layout_width="30dp"
+                        android:gravity="center"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E6EBED"/>
+
+
+                <!-- Medicine Reminders -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="49dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="wrap_content"
+                        android:text="◷"
+                        android:textSize="29sp"
+                        android:gravity="center"
+                        android:textColor="#009688"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:text="Medicine reminders"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#172B40"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:text="Set reminders for your medicines"
+                            android:textSize="11sp"
+                            android:textColor="#687680"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:text="›"
+                        android:textSize="27sp"
+                        android:textColor="#687680"
+                        android:layout_width="30dp"
+                        android:gravity="center"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E6EBED"/>
+
+
+                <!-- Dark Mode -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="49dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="wrap_content"
+                        android:text="☾"
+                        android:textSize="29sp"
+                        android:gravity="center"
+                        android:textColor="#009688"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:text="Dark mode"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#172B40"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:text="Switch to dark theme"
+                            android:textSize="11sp"
+                            android:textColor="#687680"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@+id/darkModeSwitch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:thumbTint="#FFFFFF"
+                        android:trackTint="#009688"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E6EBED"/>
+
+
+                <!-- Language -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="49dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="wrap_content"
+                        android:text="◎"
+                        android:textSize="28sp"
+                        android:gravity="center"
+                        android:textColor="#009688"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:text="Language"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#172B40"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:text="English"
+                            android:textSize="11sp"
+                            android:textColor="#687680"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:text="›"
+                        android:textSize="27sp"
+                        android:textColor="#687680"
+                        android:layout_width="30dp"
+                        android:gravity="center"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+            <!-- ACCOUNT HEADING -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Account"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#172B40"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="6dp"/>
+
+
+            <!-- ACCOUNT CARD -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_loading_medicine"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp">
+
+                <!-- Privacy Policy -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="49dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="wrap_content"
+                        android:text="♙"
+                        android:textSize="27sp"
+                        android:gravity="center"
+                        android:textColor="#009688"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:text="Privacy policy"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#172B40"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:text="Learn how we protect your data"
+                            android:textSize="11sp"
+                            android:textColor="#687680"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:text="›"
+                        android:textSize="27sp"
+                        android:textColor="#687680"
+                        android:layout_width="30dp"
+                        android:gravity="center"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E6EBED"/>
+
+
+                <!-- Terms -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="49dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="wrap_content"
+                        android:text="▤"
+                        android:textSize="27sp"
+                        android:gravity="center"
+                        android:textColor="#009688"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:text="Terms &amp; conditions"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#172B40"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:text="Read our terms of service"
+                            android:textSize="11sp"
+                            android:textColor="#687680"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:text="›"
+                        android:textSize="27sp"
+                        android:textColor="#687680"
+                        android:layout_width="30dp"
+                        android:gravity="center"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E6EBED"/>
+
+
+                <!-- About -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="49dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="wrap_content"
+                        android:text="ⓘ"
+                        android:textSize="27sp"
+                        android:gravity="center"
+                        android:textColor="#009688"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:text="About Rx Conflict"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#172B40"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:text="Version 1.0.0"
+                            android:textSize="11sp"
+                            android:textColor="#687680"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:text="›"
+                        android:textSize="27sp"
+                        android:textColor="#687680"
+                        android:layout_width="30dp"
+                        android:gravity="center"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+            <!-- SUPPORT HEADING -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Support"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#172B40"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="6dp"/>
+
+
+            <!-- SUPPORT CARD -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_loading_medicine"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp">
+
+                <!-- Help -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="49dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="wrap_content"
+                        android:text="ⓘ"
+                        android:textSize="27sp"
+                        android:gravity="center"
+                        android:textColor="#009688"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:text="Help &amp; support"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#172B40"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:text="Get help or contact us"
+                            android:textSize="11sp"
+                            android:textColor="#687680"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:text="›"
+                        android:textSize="27sp"
+                        android:textColor="#687680"
+                        android:layout_width="30dp"
+                        android:gravity="center"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E6EBED"/>
+
+
+                <!-- Contact -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="49dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="wrap_content"
+                        android:text="✉"
+                        android:textSize="27sp"
+                        android:gravity="center"
+                        android:textColor="#009688"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:text="Contact us"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#172B40"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <TextView
+                            android:text="We're here to help"
+                            android:textSize="11sp"
+                            android:textColor="#687680"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:text="›"
+                        android:textSize="27sp"
+                        android:textColor="#687680"
+                        android:layout_width="30dp"
+                        android:gravity="center"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="12dp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="#FFFFFF"
+        android:elevation="8dp">
+
+        <!-- HOME -->
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:text="⌂"
+                android:textSize="27sp"
+                android:textColor="#172B40"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="Home"
+                android:textSize="12sp"
+                android:textColor="#172B40"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+
+        <!-- HISTORY -->
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:text="◷"
+                android:textSize="26sp"
+                android:textColor="#172B40"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="History"
+                android:textSize="12sp"
+                android:textColor="#172B40"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+
+        <!-- SETTINGS ACTIVE -->
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="58dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_margin="5dp"
+            android:background="@drawable/bg_settings_active">
+
+            <TextView
+                android:text="⚙"
+                android:textSize="25sp"
+                android:textColor="#008F83"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="Settings"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#008F83"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
