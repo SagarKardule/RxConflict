@@ -1,0 +1,429 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F0F7FA">
+
+    <!-- Scrollable content -->
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- Header -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/backButton"
+                    android:layout_width="45dp"
+                    android:layout_height="wrap_content"
+                    android:text="‹"
+                    android:textSize="40sp"
+                    android:textColor="#172B40"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Your medicines"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:textColor="#172B40"/>
+
+                <TextView
+                    android:layout_width="30dp"
+                    android:layout_height="wrap_content"
+                    android:text="⋮"
+                    android:textSize="30sp"
+                    android:gravity="center"
+                    android:textColor="#172B40"/>
+
+            </LinearLayout>
+
+            <!-- Subtitle -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="40dp"
+                android:text="Review the medicines you want to check."
+                android:textSize="17sp"
+                android:textColor="#65717B"/>
+
+            <!-- Medicine Cards -->
+
+            <LinearLayout
+                android:id="@+id/medicineContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- MEDICINE A -->
+
+                <LinearLayout
+                    android:id="@+id/medicineCardA"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp"
+                    android:layout_marginBottom="25dp"
+                    android:background="@drawable/bg_medicine_card">
+
+                    <!-- Medicine heading -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="75dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
+                            android:gravity="center"
+                            android:text="💊"
+                            android:textSize="35sp"
+                            android:background="@drawable/bg_medicine_icon"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingStart="15dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Medicine A"
+                                android:textSize="22sp"
+                                android:textStyle="bold"
+                                android:textColor="#172B40"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Tablet"
+                                android:textSize="17sp"
+                                android:textColor="#69727D"/>
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/editMedicineA"
+                            android:layout_width="40dp"
+                            android:layout_height="50dp"
+                            android:gravity="center"
+                            android:text="✎"
+                            android:textSize="27sp"
+                            android:textColor="#138D80"/>
+
+                        <TextView
+                            android:id="@+id/deleteMedicineA"
+                            android:layout_width="40dp"
+                            android:layout_height="50dp"
+                            android:gravity="center"
+                            android:text="♜"
+                            android:textSize="25sp"
+                            android:textColor="#68727D"/>
+
+                    </LinearLayout>
+
+                    <!-- Ingredient X -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="55dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Ingredient X"
+                            android:textSize="17sp"
+                            android:textColor="#4F5861"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="500 mg"
+                            android:textSize="17sp"
+                            android:textColor="#4F5861"/>
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E1E5E8"/>
+
+                    <!-- Ingredient Y -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="55dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Ingredient Y"
+                            android:textSize="17sp"
+                            android:textColor="#4F5861"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="10 mg"
+                            android:textSize="17sp"
+                            android:textColor="#4F5861"/>
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E1E5E8"/>
+
+                    <!-- Confirmed -->
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="55dp"
+                        android:gravity="center_vertical"
+                        android:text="✓   Details confirmed"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:textColor="#138D80"/>
+
+                </LinearLayout>
+
+                <!-- MEDICINE B -->
+
+                <LinearLayout
+                    android:id="@+id/medicineCardB"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp"
+                    android:layout_marginBottom="25dp"
+                    android:background="@drawable/bg_medicine_card">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="75dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
+                            android:gravity="center"
+                            android:text="💊"
+                            android:textSize="35sp"
+                            android:background="@drawable/bg_medicine_icon"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingStart="15dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Medicine B"
+                                android:textSize="22sp"
+                                android:textStyle="bold"
+                                android:textColor="#172B40"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Tablet"
+                                android:textSize="17sp"
+                                android:textColor="#69727D"/>
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/editMedicineB"
+                            android:layout_width="40dp"
+                            android:layout_height="50dp"
+                            android:gravity="center"
+                            android:text="✎"
+                            android:textSize="27sp"
+                            android:textColor="#138D80"/>
+
+                        <TextView
+                            android:id="@+id/deleteMedicineB"
+                            android:layout_width="40dp"
+                            android:layout_height="50dp"
+                            android:gravity="center"
+                            android:text="♜"
+                            android:textSize="25sp"
+                            android:textColor="#68727D"/>
+
+                    </LinearLayout>
+
+                    <!-- Ingredient X -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="55dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Ingredient X"
+                            android:textSize="17sp"
+                            android:textColor="#4F5861"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="250 mg"
+                            android:textSize="17sp"
+                            android:textColor="#4F5861"/>
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E1E5E8"/>
+
+                    <!-- Ingredient Z -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="55dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Ingredient Z"
+                            android:textSize="17sp"
+                            android:textColor="#4F5861"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="20 mg"
+                            android:textSize="17sp"
+                            android:textColor="#4F5861"/>
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E1E5E8"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="55dp"
+                        android:gravity="center_vertical"
+                        android:text="✓   Details confirmed"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:textColor="#138D80"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Add Another Medicine -->
+
+            <TextView
+                android:id="@+id/addMedicineButton"
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:gravity="center"
+                android:text="＋  Add another medicine"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:textColor="#138D80"
+                android:background="@drawable/bg_add_another"/>
+
+            <!-- Medicine Count -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/medicineCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2 medicines"
+                    android:textSize="16sp"
+                    android:textColor="#737B83"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="  •  "
+                    android:textSize="17sp"
+                    android:textColor="#737B83"/>
+
+                <TextView
+                    android:id="@+id/ingredientCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="4 ingredient entries"
+                    android:textSize="16sp"
+                    android:textColor="#737B83"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Bottom Check Interactions Button -->
+
+    <TextView
+        android:id="@+id/checkInteractionsButton"
+        android:layout_width="match_parent"
+        android:layout_height="75dp"
+        android:layout_margin="20dp"
+        android:gravity="center"
+        android:text="Check interactions  →"
+        android:textSize="21sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/bg_check_interactions"/>
+
+</LinearLayout>
