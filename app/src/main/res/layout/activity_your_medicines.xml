@@ -1,15 +1,14 @@
-
 <?xml version="1.0" encoding="utf-8"?>
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#F0F7FA">
 
     <!-- Scrollable content -->
-
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -26,17 +25,16 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
+                android:layout_height="wrap_content"
+                android:minHeight="55dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <TextView
+                <ImageButton
                     android:id="@+id/backButton"
-                    android:layout_width="45dp"
-                    android:layout_height="wrap_content"
-                    android:text="‹"
-                    android:textSize="40sp"
-                    android:textColor="#172B40"/>
+                    style="@style/Widget.RxConflict.IconAction"
+                    android:src="@drawable/ic_back"
+                    android:contentDescription="@string/action_back" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -47,13 +45,11 @@
                     android:textStyle="bold"
                     android:textColor="#172B40"/>
 
-                <TextView
-                    android:layout_width="30dp"
-                    android:layout_height="wrap_content"
-                    android:text="⋮"
-                    android:textSize="30sp"
-                    android:gravity="center"
-                    android:textColor="#172B40"/>
+                <ImageButton
+                    android:id="@+id/moreButton"
+                    style="@style/Widget.RxConflict.IconAction"
+                    android:src="@drawable/ic_more"
+                    android:contentDescription="@string/action_more" />
 
             </LinearLayout>
 
@@ -71,7 +67,6 @@
             <!-- Medicine Cards -->
 
             <LinearLayout
-                android:id="@+id/medicineContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
@@ -91,7 +86,8 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="75dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="75dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
@@ -127,23 +123,17 @@
 
                         </LinearLayout>
 
-                        <TextView
+                        <ImageButton
                             android:id="@+id/editMedicineA"
-                            android:layout_width="40dp"
-                            android:layout_height="50dp"
-                            android:gravity="center"
-                            android:text="✎"
-                            android:textSize="27sp"
-                            android:textColor="#138D80"/>
+                            style="@style/Widget.RxConflict.IconAction"
+                            android:src="@drawable/ic_edit"
+                            android:contentDescription="@string/action_edit_medicine_a" />
 
-                        <TextView
+                        <ImageButton
                             android:id="@+id/deleteMedicineA"
-                            android:layout_width="40dp"
-                            android:layout_height="50dp"
-                            android:gravity="center"
-                            android:text="♜"
-                            android:textSize="25sp"
-                            android:textColor="#68727D"/>
+                            style="@style/Widget.RxConflict.IconAction"
+                            android:src="@drawable/ic_delete"
+                            android:contentDescription="@string/action_delete_medicine_a" />
 
                     </LinearLayout>
 
@@ -233,7 +223,8 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="75dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="75dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
@@ -269,23 +260,17 @@
 
                         </LinearLayout>
 
-                        <TextView
+                        <ImageButton
                             android:id="@+id/editMedicineB"
-                            android:layout_width="40dp"
-                            android:layout_height="50dp"
-                            android:gravity="center"
-                            android:text="✎"
-                            android:textSize="27sp"
-                            android:textColor="#138D80"/>
+                            style="@style/Widget.RxConflict.IconAction"
+                            android:src="@drawable/ic_edit"
+                            android:contentDescription="@string/action_edit_medicine_b" />
 
-                        <TextView
+                        <ImageButton
                             android:id="@+id/deleteMedicineB"
-                            android:layout_width="40dp"
-                            android:layout_height="50dp"
-                            android:gravity="center"
-                            android:text="♜"
-                            android:textSize="25sp"
-                            android:textColor="#68727D"/>
+                            style="@style/Widget.RxConflict.IconAction"
+                            android:src="@drawable/ic_delete"
+                            android:contentDescription="@string/action_delete_medicine_b" />
 
                     </LinearLayout>
 
@@ -364,16 +349,15 @@
 
             <!-- Add Another Medicine -->
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/addMedicineButton"
+                style="@style/Widget.RxConflict.Action"
                 android:layout_width="match_parent"
                 android:layout_height="70dp"
-                android:gravity="center"
-                android:text="＋  Add another medicine"
+                android:text="@string/action_add_medicine"
                 android:textSize="19sp"
-                android:textStyle="bold"
                 android:textColor="#138D80"
-                android:background="@drawable/bg_add_another"/>
+                android:background="@drawable/bg_add_another" />
 
             <!-- Medicine Count -->
 
@@ -384,7 +368,6 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/medicineCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="2 medicines"
@@ -399,7 +382,6 @@
                     android:textColor="#737B83"/>
 
                 <TextView
-                    android:id="@+id/ingredientCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="4 ingredient entries"
@@ -414,16 +396,15 @@
 
     <!-- Bottom Check Interactions Button -->
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/checkInteractionsButton"
+        style="@style/Widget.RxConflict.Action"
         android:layout_width="match_parent"
         android:layout_height="75dp"
         android:layout_margin="20dp"
-        android:gravity="center"
-        android:text="Check interactions  →"
+        android:text="@string/action_check_interactions"
         android:textSize="21sp"
-        android:textStyle="bold"
         android:textColor="#FFFFFF"
-        android:background="@drawable/bg_check_interactions"/>
+        android:background="@drawable/bg_check_interactions" />
 
 </LinearLayout>

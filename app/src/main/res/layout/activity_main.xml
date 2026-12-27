@@ -7,13 +7,73 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <TextView
+    <Button
+        android:stateListAnimator="@animator/press_feedback"
+        android:id="@+id/settingsbtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="84dp"
+        android:text="settings"
+        app:layout_constraintEnd_toStartOf="@+id/historybtn"
+        app:layout_constraintHorizontal_bias="0.35"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <Button
+        android:stateListAnimator="@animator/press_feedback"
+        android:id="@+id/historybtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="84dp"
+        android:layout_marginEnd="88dp"
+        android:text="history"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:stateListAnimator="@animator/press_feedback"
+        android:id="@+id/add_medbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="108dp"
+        android:text="Add MEd"
+        app:layout_constraintEnd_toStartOf="@+id/check_interactionsbtn"
+        app:layout_constraintHorizontal_bias="0.411"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/settingsbtn" />
+
+    <Button
+        android:stateListAnimator="@animator/press_feedback"
+        android:id="@+id/check_interactionsbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="120dp"
+        android:layout_marginEnd="88dp"
+        android:text="check inter"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/historybtn" />
+
+    <Button
+        android:stateListAnimator="@animator/press_feedback"
+        android:id="@+id/extracetd_saltbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="88dp"
+        android:text="extraced slats"
+        app:layout_constraintEnd_toStartOf="@+id/your_medbtn"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/add_medbtn" />
+
+    <Button
+        android:stateListAnimator="@animator/press_feedback"
+        android:id="@+id/your_medbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="68dp"
+        android:text="Your Med"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/extracetd_saltbtn"
+        app:layout_constraintTop_toBottomOf="@+id/check_interactionsbtn" />
 </androidx.constraintlayout.widget.ConstraintLayout>

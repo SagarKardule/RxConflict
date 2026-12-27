@@ -2,6 +2,7 @@
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -23,7 +24,6 @@
         android:gravity="center">
 
         <ProgressBar
-            android:id="@+id/circularProgress"
             style="?android:attr/progressBarStyleLarge"
             android:layout_width="290dp"
             android:layout_height="290dp"
@@ -34,6 +34,7 @@
         <!-- Medicine Illustration -->
 
         <LinearLayout
+            android:id="@+id/medicineIllustration"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center"
@@ -132,7 +133,6 @@
     <!-- Progress Bar -->
 
     <ProgressBar
-        android:id="@+id/loadingProgress"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="260dp"
         android:layout_height="12dp"
@@ -142,16 +142,15 @@
 
     <!-- Cancel Button -->
 
-    <TextView
-        android:id="@+id/cancelButton"
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/cancelCheckButton"
+        style="@style/Widget.RxConflict.Action"
         android:layout_width="wrap_content"
         android:layout_height="65dp"
         android:layout_marginTop="35dp"
-        android:gravity="center"
-        android:text="Cancel"
+        android:text="@string/action_cancel"
         android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="#138D80"/>
+        android:textColor="#138D80" />
 
     <Space
         android:layout_width="match_parent"
