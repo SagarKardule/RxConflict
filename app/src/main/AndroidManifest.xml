@@ -2,6 +2,21 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -22,6 +37,7 @@
             </intent-filter>
         </activity>
         <activity
+<<<<<<< Updated upstream
             android:name=".ReviewMedicineActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -43,6 +59,13 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".HistoryActivity"
+=======
+            android:name=".activity_home"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ScannerActivity"
+>>>>>>> Stashed changes
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+<<<<<<< Updated upstream
     <style name="Widget.RxConflict.Action" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:background">?attr/selectableItemBackground</item>
         <item name="android:stateListAnimator">@animator/press_feedback</item>
@@ -41,3 +42,10 @@
         <item name="android:textStyle">normal</item>
     </style>
 </resources>
+=======
+    <style name="CircularFab">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>
+>>>>>>> Stashed changes
