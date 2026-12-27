@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F4F8FA"
@@ -16,16 +16,16 @@
         <!-- TOP HEADER -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="wrap_content"
+            android:minHeight="55dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:layout_width="40dp"
-                android:layout_height="wrap_content"
-                android:text="←"
-                android:textSize="28sp"
-                android:textColor="#172033" />
+            <ImageButton
+                android:id="@+id/backButton"
+                style="@style/Widget.RxConflict.IconAction"
+                android:src="@drawable/ic_back"
+                android:contentDescription="@string/action_back" />
 
             <TextView
                 android:layout_width="0dp"
@@ -36,13 +36,13 @@
                 android:textStyle="bold"
                 android:textColor="#172033" />
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnRescan"
+                style="@style/Widget.RxConflict.Action"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Rescan"
+                android:text="@string/action_rescan"
                 android:textSize="15sp"
-                android:textStyle="bold"
                 android:textColor="#168B80" />
 
         </LinearLayout>
@@ -50,6 +50,7 @@
 
         <!-- SCANNED MEDICINE IMAGE -->
         <LinearLayout
+            android:id="@+id/scanCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -63,14 +64,12 @@
                 android:background="@drawable/bg_scan_image">
 
                 <ImageView
-                    android:id="@+id/ivMedicineScan"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
                     android:contentDescription="Scanned medicine image" />
 
                 <TextView
-                    android:id="@+id/tvImagePlaceholder"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
@@ -80,15 +79,14 @@
 
             </FrameLayout>
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnAddAnotherSide"
+                style="@style/Widget.RxConflict.Action"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:gravity="center"
-                android:text="+  Add another side"
+                android:text="@string/action_add_side"
                 android:textColor="#168B80"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textSize="15sp" />
 
         </LinearLayout>
 
@@ -123,7 +121,6 @@
                 android:textColor="#78818D" />
 
             <EditText
-                android:id="@+id/etMedicineName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
@@ -154,7 +151,6 @@
                 android:textColor="#172033" />
 
             <TextView
-                android:id="@+id/tvIngredientCount"
                 android:layout_width="wrap_content"
                 android:layout_height="32dp"
                 android:layout_marginStart="12dp"
@@ -190,7 +186,6 @@
                 android:background="@drawable/bg_icon_circle" />
 
             <TextView
-                android:id="@+id/tvIngredient1"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -201,7 +196,6 @@
                 android:textColor="#172033" />
 
             <TextView
-                android:id="@+id/tvStrength1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="500 mg"
@@ -210,14 +204,10 @@
 
             <ImageButton
                 android:id="@+id/btnEditIngredient1"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:layout_marginStart="8dp"
+                style="@style/Widget.RxConflict.IconAction"
+                android:layout_marginStart="4dp"
                 android:src="@drawable/ic_edit"
-                android:background="@android:color/transparent"
-                android:padding="9dp"
-                android:contentDescription="Edit ingredient X"
-                app:tint="#168B80" />
+                android:contentDescription="@string/action_edit_ingredient_x" />
 
         </LinearLayout>
 
@@ -242,7 +232,6 @@
                 android:background="@drawable/bg_icon_circle"/>
 
             <TextView
-                android:id="@+id/tvIngredient2"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -253,7 +242,6 @@
                 android:textColor="#172033"/>
 
             <TextView
-                android:id="@+id/tvStrength2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="10 mg"
@@ -262,31 +250,24 @@
 
             <ImageButton
                 android:id="@+id/btnEditIngredient2"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:layout_marginStart="8dp"
+                style="@style/Widget.RxConflict.IconAction"
+                android:layout_marginStart="4dp"
                 android:src="@drawable/ic_edit"
-                android:background="@android:color/transparent"
-                android:padding="9dp"
-                android:contentDescription="Edit ingredient Y"
-                app:tint="#168B80" />
+                android:contentDescription="@string/action_edit_ingredient_y" />
 
         </LinearLayout>
 
 
         <!-- ADD INGREDIENT BUTTON -->
-        <TextView
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAddIngredient"
+            style="@style/Widget.RxConflict.Action"
             android:layout_width="match_parent"
             android:layout_height="58dp"
-            android:gravity="center"
-            android:text="+  Add ingredient"
+            android:text="@string/action_add_ingredient"
             android:textSize="16sp"
-            android:textStyle="bold"
             android:textColor="#168B80"
-            android:background="@drawable/bg_add_ingredient"
-            android:clickable="true"
-            android:focusable="true"/>
+            android:background="@drawable/bg_add_ingredient" />
 
 
         <!-- INFORMATION BOX -->
@@ -317,20 +298,17 @@
 
 
         <!-- CONFIRM BUTTON -->
-        <TextView
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnConfirmMedicine"
+            style="@style/Widget.RxConflict.Action"
             android:layout_width="match_parent"
             android:layout_height="58dp"
             android:layout_marginTop="25dp"
             android:layout_marginBottom="20dp"
-            android:gravity="center"
-            android:text="Confirm and add medicine"
+            android:text="@string/action_confirm_medicine"
             android:textSize="16sp"
-            android:textStyle="bold"
             android:textColor="#FFFFFF"
-            android:background="@drawable/bg_confirm_button"
-            android:clickable="true"
-            android:focusable="true"/>
+            android:background="@drawable/bg_confirm_button" />
 
     </LinearLayout>
 

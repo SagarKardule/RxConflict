@@ -2,6 +2,8 @@
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -29,12 +31,11 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
 
-                <TextView
-                    android:layout_width="42dp"
-                    android:layout_height="wrap_content"
-                    android:text="‹"
-                    android:textSize="34sp"
-                    android:textColor="#172B40"/>
+                <ImageButton
+                    android:id="@+id/backButton"
+                    style="@style/Widget.RxConflict.IconAction"
+                    android:src="@drawable/ic_back"
+                    android:contentDescription="@string/action_back" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -45,13 +46,12 @@
                     android:textStyle="bold"
                     android:textColor="#172B40"/>
 
-                <ImageView
+                <ImageButton
                     android:id="@+id/searchIcon"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
+                    style="@style/Widget.RxConflict.IconAction"
+                    app:tint="#172B40"
                     android:src="@android:drawable/ic_menu_search"
-                    android:tint="#172B40"
-                    android:contentDescription="Search"/>
+                    android:contentDescription="@string/action_search" />
 
             </LinearLayout>
 
@@ -83,6 +83,7 @@
             <!-- TODAY CARD -->
 
             <LinearLayout
+                android:id="@+id/todayCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -175,17 +176,15 @@
 
                 <!-- VIEW DETAILS BUTTON -->
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/viewDetails1"
+                    style="@style/Widget.RxConflict.Action"
                     android:layout_width="match_parent"
-                    android:layout_height="38dp"
-                    android:text="View details  →"
+                    android:layout_height="48dp"
+                    android:text="@string/action_view_details"
                     android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:textAllCaps="false"
                     android:textColor="#008F83"
-                    android:backgroundTint="#FFFFFF"
-                    android:layout_marginTop="8dp"/>
+                    android:layout_marginTop="8dp" />
 
             </LinearLayout>
 
@@ -206,6 +205,7 @@
             <!-- YESTERDAY CARD -->
 
             <LinearLayout
+                android:id="@+id/yesterdayCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -299,17 +299,15 @@
 
                 <!-- VIEW DETAILS BUTTON -->
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/viewDetails2"
+                    style="@style/Widget.RxConflict.Action"
                     android:layout_width="match_parent"
-                    android:layout_height="38dp"
-                    android:text="View details  →"
+                    android:layout_height="48dp"
+                    android:text="@string/action_view_details"
                     android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:textAllCaps="false"
                     android:textColor="#008F83"
-                    android:backgroundTint="#FFFFFF"
-                    android:layout_marginTop="8dp"/>
+                    android:layout_marginTop="8dp" />
 
             </LinearLayout>
 
@@ -321,100 +319,5 @@
 
     </ScrollView>
 
-
-    <!-- BOTTOM NAVIGATION -->
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="65dp"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:background="#FFFFFF"
-        android:elevation="8dp">
-
-        <!-- HOME -->
-
-        <LinearLayout
-            android:id="@+id/navHome"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="⌂"
-                android:textSize="27sp"
-                android:textColor="#172B40"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Home"
-                android:textSize="12sp"
-                android:textColor="#172B40"/>
-
-        </LinearLayout>
-
-
-        <!-- HISTORY ACTIVE -->
-
-        <LinearLayout
-            android:id="@+id/navHistory"
-            android:layout_width="0dp"
-            android:layout_height="58dp"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:layout_margin="4dp"
-            android:background="@drawable/bg_settings_active">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="◷"
-                android:textSize="26sp"
-                android:textColor="#008F83"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="History"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:textColor="#008F83"/>
-
-        </LinearLayout>
-
-
-        <!-- SETTINGS -->
-
-        <LinearLayout
-            android:id="@+id/navSettings"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="⚙"
-                android:textSize="25sp"
-                android:textColor="#172B40"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Settings"
-                android:textSize="12sp"
-                android:textColor="#172B40"/>
-
-        </LinearLayout>
-
-    </LinearLayout>
 
 </LinearLayout>
