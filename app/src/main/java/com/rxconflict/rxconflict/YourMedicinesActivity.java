@@ -1,5 +1,6 @@
 package com.rxconflict.rxconflict;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,17 +9,25 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class Extracted_Salts extends AppCompatActivity {
+public class YourMedicinesActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
-        setContentView(R.layout.activity_extracted_salts);
+        setContentView(R.layout.activity_your_medicines);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        findViewById(R.id.backButton).setOnClickListener(v -> finish());
+        findViewById(R.id.checkInteractionsButton).setOnClickListener(v ->
+                startActivity(new Intent(this, CheckInteractionAnimationActivity.class)));
+
+        if (savedInstanceState == null) {
+            ViewMotion.enter(findViewById(R.id.medicineCardA), findViewById(R.id.medicineCardB));
+        }
     }
 }

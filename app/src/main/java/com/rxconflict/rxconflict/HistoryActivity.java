@@ -8,7 +8,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class activity_history extends AppCompatActivity {
+public class HistoryActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +20,11 @@ public class activity_history extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        findViewById(R.id.backButton).setOnClickListener(v -> finish());
+
+        if (savedInstanceState == null) {
+            ViewMotion.enter(findViewById(R.id.todayCard), findViewById(R.id.yesterdayCard));
+        }
     }
 }

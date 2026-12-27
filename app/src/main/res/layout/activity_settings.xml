@@ -2,6 +2,7 @@
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -29,12 +30,11 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="40dp"
-                    android:layout_height="wrap_content"
-                    android:text="‹"
-                    android:textSize="36sp"
-                    android:textColor="#172B40"/>
+                <ImageButton
+                    android:id="@+id/backButton"
+                    style="@style/Widget.RxConflict.IconAction"
+                    android:src="@drawable/ic_back"
+                    android:contentDescription="@string/action_back" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -45,13 +45,11 @@
                     android:textStyle="bold"
                     android:textColor="#172B40"/>
 
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="wrap_content"
-                    android:text="⋮"
-                    android:textSize="28sp"
-                    android:gravity="center"
-                    android:textColor="#172B40"/>
+                <ImageButton
+                    android:id="@+id/moreButton"
+                    style="@style/Widget.RxConflict.IconAction"
+                    android:src="@drawable/ic_more"
+                    android:contentDescription="@string/action_more" />
 
             </LinearLayout>
 
@@ -99,15 +97,15 @@
 
                 </LinearLayout>
 
-                <TextView
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/editProfileButton"
+                    style="@style/Widget.RxConflict.Action"
                     android:layout_width="90dp"
-                    android:layout_height="38dp"
-                    android:gravity="center"
-                    android:text="Edit Profile"
+                    android:layout_height="48dp"
+                    android:text="@string/action_edit_profile"
                     android:textSize="12sp"
-                    android:textStyle="bold"
                     android:textColor="#008F83"
-                    android:background="@drawable/bg_settings_outline"/>
+                    android:background="@drawable/bg_settings_outline" />
 
             </LinearLayout>
 
@@ -138,6 +136,7 @@
                 <!-- Notifications -->
 
                 <LinearLayout
+                    style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
                     android:gravity="center_vertical"
@@ -193,6 +192,7 @@
                 <!-- Medicine Reminders -->
 
                 <LinearLayout
+                    style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
                     android:gravity="center_vertical"
@@ -286,6 +286,8 @@
 
                     <Switch
                         android:id="@+id/darkModeSwitch"
+                        android:contentDescription="@string/dark_mode"
+                        android:minHeight="48dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checked="true"
@@ -303,6 +305,7 @@
                 <!-- Language -->
 
                 <LinearLayout
+                    style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
                     android:gravity="center_vertical"
@@ -378,6 +381,7 @@
                 <!-- Privacy Policy -->
 
                 <LinearLayout
+                    style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
                     android:gravity="center_vertical">
@@ -432,6 +436,7 @@
                 <!-- Terms -->
 
                 <LinearLayout
+                    style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
                     android:gravity="center_vertical">
@@ -486,6 +491,7 @@
                 <!-- About -->
 
                 <LinearLayout
+                    style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
                     android:gravity="center_vertical">
@@ -560,6 +566,7 @@
                 <!-- Help -->
 
                 <LinearLayout
+                    style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
                     android:gravity="center_vertical">
@@ -614,6 +621,7 @@
                 <!-- Contact -->
 
                 <LinearLayout
+                    style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
                     android:gravity="center_vertical">
@@ -669,97 +677,5 @@
 
     </ScrollView>
 
-
-    <!-- BOTTOM NAVIGATION -->
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="68dp"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:background="#FFFFFF"
-        android:elevation="8dp">
-
-        <!-- HOME -->
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <TextView
-                android:text="⌂"
-                android:textSize="27sp"
-                android:textColor="#172B40"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-
-            <TextView
-                android:text="Home"
-                android:textSize="12sp"
-                android:textColor="#172B40"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-
-        </LinearLayout>
-
-
-        <!-- HISTORY -->
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <TextView
-                android:text="◷"
-                android:textSize="26sp"
-                android:textColor="#172B40"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-
-            <TextView
-                android:text="History"
-                android:textSize="12sp"
-                android:textColor="#172B40"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-
-        </LinearLayout>
-
-
-        <!-- SETTINGS ACTIVE -->
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="58dp"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:layout_margin="5dp"
-            android:background="@drawable/bg_settings_active">
-
-            <TextView
-                android:text="⚙"
-                android:textSize="25sp"
-                android:textColor="#008F83"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-
-            <TextView
-                android:text="Settings"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:textColor="#008F83"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-
-        </LinearLayout>
-
-    </LinearLayout>
 
 </LinearLayout>
