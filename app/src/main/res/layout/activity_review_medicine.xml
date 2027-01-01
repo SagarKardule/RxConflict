@@ -58,26 +58,13 @@
             android:background="@drawable/bg_review_card"
             android:layout_marginTop="15dp">
 
-            <FrameLayout
+            <ImageView
+                android:id="@+id/medicineImage"
                 android:layout_width="match_parent"
                 android:layout_height="190dp"
-                android:background="@drawable/bg_scan_image">
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:contentDescription="Scanned medicine image" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="Scanned medicine image"
-                    android:textColor="#FFFFFF"
-                    android:textSize="15sp" />
-
-            </FrameLayout>
+                android:background="@drawable/bg_scan_image"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/medicine_photo" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnAddAnotherSide"
@@ -121,10 +108,11 @@
                 android:textColor="#78818D" />
 
             <EditText
+                android:id="@+id/MedName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
-                android:text="Medicine A"
+                android:hint="@string/unnamed_medicine"
                 android:textSize="18sp"
                 android:textColor="#172033"
                 android:singleLine="true"
@@ -151,6 +139,7 @@
                 android:textColor="#172033" />
 
             <TextView
+                android:id="@+id/NoOfIngredients"
                 android:layout_width="wrap_content"
                 android:layout_height="32dp"
                 android:layout_marginStart="12dp"
@@ -166,97 +155,13 @@
         </LinearLayout>
 
 
-        <!-- INGREDIENT 1 -->
+        <!-- The parent ScrollView handles scrolling for the whole ingredient list. -->
         <LinearLayout
+            android:id="@+id/ingredientListView"
             android:layout_width="match_parent"
-            android:layout_height="76dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="12dp"
-            android:background="@drawable/bg_ingredient_row"
-            android:layout_marginBottom="12dp">
-
-            <TextView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:gravity="center"
-                android:text="◈"
-                android:textSize="25sp"
-                android:textColor="#168B80"
-                android:background="@drawable/bg_icon_circle" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:text="Ingredient X"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:textColor="#172033" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="500 mg"
-                android:textSize="16sp"
-                android:textColor="#697382" />
-
-            <ImageButton
-                android:id="@+id/btnEditIngredient1"
-                style="@style/Widget.RxConflict.IconAction"
-                android:layout_marginStart="4dp"
-                android:src="@drawable/ic_edit"
-                android:contentDescription="@string/action_edit_ingredient_x" />
-
-        </LinearLayout>
-
-
-        <!-- INGREDIENT 2 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="76dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="12dp"
-            android:background="@drawable/bg_ingredient_row"
-            android:layout_marginBottom="18dp">
-
-            <TextView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:gravity="center"
-                android:text="◈"
-                android:textSize="25sp"
-                android:textColor="#168B80"
-                android:background="@drawable/bg_icon_circle"/>
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:text="Ingredient Y"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:textColor="#172033"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="10 mg"
-                android:textSize="16sp"
-                android:textColor="#697382"/>
-
-            <ImageButton
-                android:id="@+id/btnEditIngredient2"
-                style="@style/Widget.RxConflict.IconAction"
-                android:layout_marginStart="4dp"
-                android:src="@drawable/ic_edit"
-                android:contentDescription="@string/action_edit_ingredient_y" />
-
-        </LinearLayout>
-
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="12dp" />
 
         <!-- ADD INGREDIENT BUTTON -->
         <androidx.appcompat.widget.AppCompatButton

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/addMedicineButton"
+        style="@style/Widget.RxConflict.Action"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:text="@string/action_add_medicine"
+        android:textSize="19sp"
+        android:textColor="#138D80"
+        android:background="@drawable/bg_add_another" />
+
+    <TextView
+        android:id="@+id/medicineSummary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="65dp"
+        android:gravity="center"
+        android:textSize="16sp"
+        android:textColor="#737B83" />
+
+</LinearLayout>

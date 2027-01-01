@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_result_pair"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="14dp">
+
+    <TextView
+        android:id="@+id/level"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="32dp"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:gravity="center_vertical"
+        android:drawablePadding="7dp"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        tools:background="@drawable/bg_result_badge"
+        tools:textColor="@color/result_amber"
+        tools:text="Moderate" />
+
+    <TextView
+        android:id="@+id/ingredientNames"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/result_ink"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        tools:text="Amoxicillin + Warfarin" />
+
+    <TextView
+        android:id="@+id/explanation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:lineSpacingExtra="2sp"
+        android:textColor="@color/result_body"
+        android:textSize="17sp"
+        tools:text="@string/pair_listed_message" />
+
+</LinearLayout>

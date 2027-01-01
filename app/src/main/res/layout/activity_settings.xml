@@ -83,7 +83,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Kalyani Marathe"
+                        android:id="@+id/profileName"
+                        android:text="@string/profile_default"
                         android:textSize="15sp"
                         android:textStyle="bold"
                         android:textColor="#172B40"/>
@@ -91,7 +92,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="kalyani28@gmail.com"
+                        android:id="@+id/profileEmail"
+                        android:text="@string/profile_local"
                         android:textSize="12sp"
                         android:textColor="#687680"/>
 
@@ -136,6 +138,7 @@
                 <!-- Notifications -->
 
                 <LinearLayout
+                    android:id="@+id/notifications"
                     style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
@@ -165,7 +168,7 @@
                             android:layout_height="wrap_content"/>
 
                         <TextView
-                            android:text="Get alerts about interactions"
+                            android:text="@string/settings_notifications"
                             android:textSize="11sp"
                             android:textColor="#687680"
                             android:layout_width="wrap_content"
@@ -192,6 +195,7 @@
                 <!-- Medicine Reminders -->
 
                 <LinearLayout
+                    android:id="@+id/reminders"
                     style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
@@ -221,7 +225,7 @@
                             android:layout_height="wrap_content"/>
 
                         <TextView
-                            android:text="Set reminders for your medicines"
+                            android:text="@string/settings_alarms"
                             android:textSize="11sp"
                             android:textColor="#687680"
                             android:layout_width="wrap_content"
@@ -248,6 +252,7 @@
                 <!-- Dark Mode -->
 
                 <LinearLayout
+                    android:id="@+id/themeRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
                     android:gravity="center_vertical"
@@ -276,7 +281,7 @@
                             android:layout_height="wrap_content"/>
 
                         <TextView
-                            android:text="Switch to dark theme"
+                            android:text="@string/settings_display"
                             android:textSize="11sp"
                             android:textColor="#687680"
                             android:layout_width="wrap_content"
@@ -290,7 +295,8 @@
                         android:minHeight="48dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:checked="true"
+                        android:clickable="false"
+                        android:focusable="false"
                         android:thumbTint="#FFFFFF"
                         android:trackTint="#009688"/>
 
@@ -305,6 +311,7 @@
                 <!-- Language -->
 
                 <LinearLayout
+                    android:id="@+id/language"
                     style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
@@ -381,6 +388,7 @@
                 <!-- Privacy Policy -->
 
                 <LinearLayout
+                    android:id="@+id/privacy"
                     style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
@@ -401,7 +409,7 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:text="Privacy policy"
+                            android:text="@string/settings_privacy"
                             android:textSize="14sp"
                             android:textStyle="bold"
                             android:textColor="#172B40"
@@ -436,6 +444,7 @@
                 <!-- Terms -->
 
                 <LinearLayout
+                    android:id="@+id/terms"
                     style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
@@ -456,7 +465,7 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:text="Terms &amp; conditions"
+                            android:text="@string/settings_limits"
                             android:textSize="14sp"
                             android:textStyle="bold"
                             android:textColor="#172B40"
@@ -464,7 +473,7 @@
                             android:layout_height="wrap_content"/>
 
                         <TextView
-                            android:text="Read our terms of service"
+                            android:text="@string/screening_only"
                             android:textSize="11sp"
                             android:textColor="#687680"
                             android:layout_width="wrap_content"
@@ -491,6 +500,7 @@
                 <!-- About -->
 
                 <LinearLayout
+                    android:id="@+id/about"
                     style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
@@ -519,7 +529,8 @@
                             android:layout_height="wrap_content"/>
 
                         <TextView
-                            android:text="Version 1.0.0"
+                            android:id="@+id/version"
+                            android:text="@string/app_name"
                             android:textSize="11sp"
                             android:textColor="#687680"
                             android:layout_width="wrap_content"
@@ -566,6 +577,7 @@
                 <!-- Help -->
 
                 <LinearLayout
+                    android:id="@+id/help"
                     style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"
@@ -621,6 +633,7 @@
                 <!-- Contact -->
 
                 <LinearLayout
+                    android:id="@+id/contact"
                     style="@style/Widget.RxConflict.SettingsRow"
                     android:layout_width="match_parent"
                     android:layout_height="49dp"

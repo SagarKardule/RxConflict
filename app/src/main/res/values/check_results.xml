@@ -1,0 +1,35 @@
+<resources>
+    <string name="check_results">Check results</string>
+    <string name="interaction_minimum">Confirm at least two medicines to check interactions.</string>
+    <string name="interaction_failed">Could not check interactions. Please try again.</string>
+    <string name="interaction_unavailable">Results unavailable. Please run the check again.</string>
+    <string name="interaction_zero">No listed interactions</string>
+    <plurals name="interaction_count">
+        <item quantity="one">%d potential interaction</item>
+        <item quantity="other">%d potential interactions</item>
+    </plurals>
+    <plurals name="pairs_checked">
+        <item quantity="one">%d ingredient pair checked</item>
+        <item quantity="other">%d ingredient pairs checked</item>
+    </plurals>
+    <string name="check_summary">%1$s · %2$s</string>
+    <string name="review_medicine_ids">Medicines to review: %1$s</string>
+    <string name="unrecognized_ingredients">Unrecognized ingredients: %1$s</string>
+    <string name="ingredient_pairs">Ingredient pairs</string>
+    <string name="no_pairs">No ingredient pairs were checked.</string>
+    <string name="pair_names">%1$s + %2$s</string>
+    <string name="unknown_ingredient">Unknown ingredient</string>
+    <string name="unknown_level">Level unknown</string>
+    <string name="needs_review">Needs review</string>
+    <string name="not_listed">Not listed</string>
+    <string name="pair_listed_message">Ask a pharmacist to review this combination.</string>
+    <string name="pair_unlisted_message">No match in the database. This does not mean the combination is safe.</string>
+    <string name="pair_unknown_message">This pair could not be assessed. Ask a pharmacist to review it.</string>
+    <string name="screening_only">Screening only</string>
+    <string name="screening_warning">Missing matches and unknown levels do not establish safety. Verify the ingredients and results with a pharmacist or clinician.</string>
+    <string name="results_done">Done</string>
+    <color name="result_ink">#101F2F</color>
+    <color name="result_body">#474750</color>
+    <color name="result_amber">#914800</color>
+    <color name="result_gray">#34343C</color>
+</resources>

@@ -3,18 +3,22 @@ package com.rxconflict.rxconflict;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.ImageDecoder;
+import android.graphics.Matrix;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.camera.core.CameraSelector;
 import androidx.camera.core.ImageCapture;
@@ -24,17 +28,22 @@ import androidx.camera.view.CameraController;
 import androidx.camera.view.LifecycleCameraController;
 import androidx.camera.view.PreviewView;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+import com.google.gson.JsonObject;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.Text;
+import com.rxconflict.rxconflict.helpers.RetrofitClient;
+import com.rxconflict.rxconflict.helpers.ScanSession;
+import com.rxconflict.rxconflict.helpers.SessionManager;
 
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 
 public class ScannerActivity extends AppCompatActivity {
@@ -42,6 +51,8 @@ public class ScannerActivity extends AppCompatActivity {
     private PreviewView previewView;
     private Button btnCapture, btnFlash;
     private ProgressBar progressBar;
+
+    private Call<JsonObject> extraction;
 
     private LifecycleCameraController cameraController;
     private OCRHelper ocrHelper;
@@ -75,30 +86,44 @@ public class ScannerActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_scanner);
-//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.scannermain), (v, insets) -> {
-//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-//            return insets;
-//        });
 
+        progressBar = findViewById(R.id.progressBar);
+        ocrHelper = new OCRHelper();
+
+        Uri importedImage = getIntent().getData();
+        if (importedImage != null) {
+            importImage(importedImage);
+            return;
+        }
 
         previewView = findViewById(R.id.previewView);
         btnCapture = findViewById(R.id.btnCapture);
         btnFlash = findViewById(R.id.btnFlash);
-        progressBar = findViewById(R.id.progressBar);
-
-        ocrHelper = new OCRHelper();
-
         btnFlash.setEnabled(false);
-
         btnCapture.setOnClickListener(v -> captureImage());
         btnFlash.setOnClickListener(v -> toggleFlash());
 
         checkCameraPermission();
-
     }
 
-
+    private void importImage(Uri uri) {
+        findViewById(R.id.cameraContent).setVisibility(View.GONE);
+        progressBar.setVisibility(View.VISIBLE);
+        cameraExecutor.execute(() -> {
+            try {
+                ImageDecoder.Source source = ImageDecoder.createSource(getContentResolver(), uri);
+                Bitmap bitmap = ImageDecoder.decodeBitmap(source, (decoder, info, src) -> {
+                    decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
+                    int longest = Math.max(info.getSize().getWidth(), info.getSize().getHeight());
+                    decoder.setTargetSampleSize((int) Math.ceil(longest / 2560.0));
+                });
+                // ImageDecoder already applies the photo's orientation.
+                processPhoto(bitmap, 0);
+            } catch (IOException | RuntimeException e) {
+                runOnUiThread(() -> showError(R.string.image_read_failed));
+            }
+        });
+    }
 
     private void checkCameraPermission() {
 
@@ -206,86 +231,116 @@ public class ScannerActivity extends AppCompatActivity {
                             @NonNull ImageProxy image) {
 
                         try {
-                            // Convert captured image for ML Kit
-                            InputImage inputImage =
-                                    InputImage.fromBitmap(
-                                            image.toBitmap(),
-                                            image.getImageInfo()
-                                                    .getRotationDegrees()
-                                    );
-
-                            runOnUiThread(() -> {
-                                if (!isDestroyed() && !isFinishing()) {
-                                    performOCR(inputImage);
-                                }
-                            });
-
-                        } catch (Exception e) {
-
-                            runOnUiThread(() ->
-                                    showError("Image conversion failed")
-                            );
-
+                            processPhoto(image.toBitmap(), image.getImageInfo().getRotationDegrees());
+                        } catch (RuntimeException e) {
+                            runOnUiThread(() -> showError(R.string.image_read_failed));
                         } finally {
                             image.close();
                         }
                     }
 
                     @Override
-                    public void onError(
-                            @NonNull ImageCaptureException exception) {
-
-                        runOnUiThread(() ->
-                                showError("Image capture failed")
-                        );
+                    public void onError(@NonNull ImageCaptureException exception) {
+                        runOnUiThread(() -> showError(R.string.image_capture_failed));
                     }
                 }
         );
     }
 
-    private void performOCR(InputImage image) {
+    // Run on the image executor. Keep the original resolution for OCR, but only retain a preview.
+    private void processPhoto(Bitmap bitmap, int rotation) {
+        float scale = Math.min(1f, 960f / Math.max(bitmap.getWidth(), bitmap.getHeight()));
+        Matrix matrix = new Matrix();
+        matrix.setScale(scale, scale);
+        matrix.postRotate(rotation);
+        Bitmap preview = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(),
+                matrix, true);
+        InputImage image = InputImage.fromBitmap(bitmap, rotation);
 
+        runOnUiThread(() -> {
+            if (isDestroyed() || isFinishing()) return;
+            if (getIntent().getData() != null) {
+                ImageView importPreview = findViewById(R.id.importPreview);
+                importPreview.setImageBitmap(preview);
+                importPreview.setVisibility(View.VISIBLE);
+            }
+            performOCR(image, preview);
+        });
+    }
+
+    private void performOCR(InputImage image, Bitmap preview) {
         ocrHelper.extractText(image, new OCRHelper.OCRCallback() {
-
             @Override
             public void onSuccess(Text result) {
-
-                String extractedText = result.getText().trim();
-
-                if (extractedText.isEmpty()) {
-                    showError("No text detected. Try again.");
+                if (isDestroyed() || isFinishing()) return;
+                String text = result.getText().trim();
+                if (text.isEmpty()) {
+                    showError(R.string.no_label_text);
                     return;
                 }
-
-                Intent intent = new Intent();
-                intent.putExtra("ocr_text", extractedText);
-
-                setResult(RESULT_OK, intent);
-
-                finish();
+                extractMedicine(text, preview);
             }
 
             @Override
             public void onFailure(Exception e) {
-                showError("Unable to recognize text");
+                showError(R.string.ocr_failed);
             }
         });
     }
 
-    private void showError(String message) {
+    private void extractMedicine(String text, Bitmap preview) {
+        JsonObject request = new JsonObject();
+        request.addProperty("ocr_text", text);
+        Log.d("et", text);
+        extraction = RetrofitClient.getApi().extract(request);
+        extraction.enqueue(new Callback<JsonObject>() {
+            @Override
+            public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
+                if (isDestroyed() || isFinishing()) return;
+                JsonObject medicine = response.body();
+                if (!response.isSuccessful() || medicine == null) {
+                    showError(R.string.extraction_failed);
+                    return;
+                }
+                // A second side belongs to the open draft, not a new session entry.
+                if (getIntent().getBooleanExtra(ReviewMedicineActivity.ADD_SIDE, false)) {
+                    if (!ScanSession.isValidMedicine(medicine)) {
+                        showError(R.string.medicine_not_identified);
+                        return;
+                    }
+                    setResult(RESULT_OK, new Intent().putExtra(
+                            ReviewMedicineActivity.ADD_SIDE, medicine.toString()));
+                    finish();
+                    return;
+                }
+                if (!SessionManager.getSession().startReview(medicine, preview)) {
+                    showError(R.string.medicine_not_identified);
+                    return;
+                }
+                startActivity(new Intent(ScannerActivity.this, ReviewMedicineActivity.class));
+                finish();
+            }
 
+            @Override
+            public void onFailure(Call<JsonObject> call, Throwable t) {
+                if (!call.isCanceled()) showError(R.string.extraction_failed);
+            }
+        });
+    }
+
+    private void showError(@StringRes int message) {
         if (isDestroyed() || isFinishing()) return;
 
-        processing = false;
-
-        progressBar.setVisibility(View.GONE);
-
-        btnCapture.setEnabled(
-                previewView.getPreviewStreamState().getValue()
-                        == PreviewView.StreamState.STREAMING
-        );
-
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+        if (getIntent().getData() != null) {
+            finish();
+            return;
+        }
+
+        processing = false;
+        progressBar.setVisibility(View.GONE);
+        btnCapture.setEnabled(previewView.getPreviewStreamState().getValue()
+                == PreviewView.StreamState.STREAMING);
     }
 
     @Override
@@ -295,6 +350,7 @@ public class ScannerActivity extends AppCompatActivity {
             cameraController.unbind();
         }
 
+        if (extraction != null) extraction.cancel();
         cameraExecutor.shutdown();
         ocrHelper.close();
 

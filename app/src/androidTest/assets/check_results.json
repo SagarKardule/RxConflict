@@ -1,0 +1,38 @@
+{
+  "total_medicines": 2,
+  "total_pairs_checked": 2,
+  "total_interactions_found": 1,
+  "review_medicine_ids": [],
+  "unrecognized_ingredients": [],
+  "pairs": [
+    {
+      "a": {
+        "medicine_id": "m1",
+        "name": "Amoxicillin",
+        "csv_name": "Amoxicillin"
+      },
+      "b": {
+        "medicine_id": "m2",
+        "name": "Warfarin",
+        "csv_name": "Warfarin"
+      },
+      "status": "listed",
+      "interaction_level": "Moderate"
+    },
+    {
+      "a": {
+        "medicine_id": "m1",
+        "name": "Clavulanic Acid",
+        "csv_name": "Clavulanic acid"
+      },
+      "b": {
+        "medicine_id": "m2",
+        "name": "Warfarin",
+        "csv_name": "Warfarin"
+      },
+      "status": "not_listed",
+      "interaction_level": null
+    }
+  ],
+  "warning": "Screening only. Missing matches and unknown levels do not establish safety. Verify the ingredients and results with a pharmacist or clinician."
+}

@@ -7,6 +7,7 @@
     android:background="#F8FAFC">
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/homeScroll"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
@@ -40,7 +41,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Hello, Stay Safe"
+                        android:id="@+id/greeting"
+                        android:text="@string/home_default"
                         android:textColor="#172033"
                         android:textSize="21sp"
                         android:textStyle="bold"/>
@@ -189,7 +191,7 @@
                             android:id="@+id/tvTotalScans"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="12"
+                            android:text="0"
                             android:textColor="#172033"
                             android:textSize="24sp"
                             android:textStyle="bold"/>
@@ -198,7 +200,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
-                            android:text="Scans"
+                            android:text="@string/history_checks"
                             android:textColor="#718096"
                             android:textSize="12sp"/>
 
@@ -228,7 +230,7 @@
                             android:id="@+id/tvActiveAlerts"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="3"
+                            android:text="0"
                             android:textColor="#D52D32"
                             android:textSize="24sp"
                             android:textStyle="bold"/>
@@ -237,7 +239,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
-                            android:text="Active Alerts"
+                            android:text="@string/history_interactions"
                             android:textColor="#B63D40"
                             android:textSize="12sp"
                             android:textStyle="bold"/>
@@ -265,10 +267,10 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/tvSafeDays"
+                            android:id="@+id/tvPairsChecked"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="18"
+                            android:text="0"
                             android:textColor="#087A5B"
                             android:textSize="24sp"
                             android:textStyle="bold"/>
@@ -277,7 +279,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
-                            android:text="Safe Days"
+                            android:text="@string/history_pairs"
                             android:textColor="#168365"
                             android:textSize="12sp"/>
 
@@ -399,7 +401,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="RECENT SCANS"
+                    android:text="@string/history_recent"
+                    android:textAllCaps="true"
                     android:textColor="#647184"
                     android:textSize="14sp"
                     android:textStyle="bold"
@@ -416,183 +419,21 @@
 
             </LinearLayout>
 
-            <!-- RECENT SCAN 1 -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardRecentScan1"
-                android:layout_width="match_parent"
-                android:layout_height="87dp"
-                android:layout_marginTop="12dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="22dp"
-                app:strokeColor="#E8EDF0"
-                app:strokeWidth="1dp"
-                app:cardElevation="0dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="16dp">
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        app:cardBackgroundColor="#FFF0F0"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="0dp"
-                        app:strokeWidth="0dp">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center"
-                            android:text="3x"
-                            android:textColor="#D6323A"
-                            android:textSize="16sp"
-                            android:textStyle="bold"/>
-
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="13dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvRecentMedicines1"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Dolo 650, Crocin, Combiflam"
-                            android:textColor="#192234"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:maxLines="1"
-                            android:ellipsize="end"/>
-
-                        <TextView
-                            android:id="@+id/tvRecentDate1"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Today, 4:45 PM · Paracetamol Dup"
-                            android:textColor="#7A8491"
-                            android:textSize="12sp"
-                            android:maxLines="1"
-                            android:ellipsize="end"/>
-
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_high_badge"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="5dp"
-                        android:text="HIGH"
-                        android:textColor="#B92E35"
-                        android:textSize="11sp"
-                        android:textStyle="bold"/>
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- RECENT SCAN 2 -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardRecentScan2"
-                android:layout_width="match_parent"
-                android:layout_height="87dp"
-                android:layout_marginTop="13dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="22dp"
-                app:strokeColor="#E8EDF0"
-                app:strokeWidth="1dp"
-                app:cardElevation="0dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="16dp">
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        app:cardBackgroundColor="#EAFBF4"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="0dp"
-                        app:strokeWidth="0dp">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center"
-                            android:text="2x"
-                            android:textColor="#07815F"
-                            android:textSize="16sp"
-                            android:textStyle="bold"/>
-
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="13dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvRecentMedicines2"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Pantoprazole + Vitamin D3"
-                            android:textColor="#192234"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:maxLines="1"
-                            android:ellipsize="end"/>
-
-                        <TextView
-                            android:id="@+id/tvRecentDate2"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Yesterday · No conflicts"
-                            android:textColor="#7A8491"
-                            android:textSize="12sp"/>
-
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_safe_badge"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="5dp"
-                        android:text="SAFE"
-                        android:textColor="#087A59"
-                        android:textSize="11sp"
-                        android:textStyle="bold"/>
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
             <TextView
-                android:id="@+id/tvExtractedText"
+                android:id="@+id/noHistory"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
                 android:padding="16dp"
-                android:text="Scanned text will appear here"
-                android:textColor="#142D38"
-                android:textSize="16sp"
-                android:textIsSelectable="true"
-                android:background="#FFFFFF" />
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_review_card"
+                android:textColor="#586771"
+                android:text="@string/history_empty" />
+
+            <LinearLayout
+                android:id="@+id/recentChecks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
         </LinearLayout>
 
@@ -621,6 +462,7 @@
         android:layout_gravity="bottom"
         android:orientation="horizontal"
         android:gravity="center_vertical"
+        android:elevation="9dp"
         android:weightSum="5"
         android:paddingHorizontal="5dp">
 
@@ -638,7 +480,7 @@
             <ImageView
                 android:layout_width="25dp"
                 android:layout_height="25dp"
-                android:src="@drawable/ic_scan"
+                android:src="@drawable/ic_home"
                 app:tint="#FFFFFF"
                 android:contentDescription="Home"/>
 
@@ -666,7 +508,7 @@
             <ImageView
                 android:layout_width="25dp"
                 android:layout_height="25dp"
-                android:src="@drawable/ic_scan"
+                android:src="@drawable/ic_cabinet"
                 app:tint="#FFFFFF"
                 android:contentDescription="Cabinet"/>
 
@@ -699,7 +541,7 @@
             <ImageView
                 android:layout_width="25dp"
                 android:layout_height="25dp"
-                android:src="@drawable/ic_scan"
+                android:src="@drawable/ic_history"
                 app:tint="#FFFFFF"
                 android:contentDescription="History"/>
 
@@ -726,7 +568,7 @@
             <ImageView
                 android:layout_width="25dp"
                 android:layout_height="25dp"
-                android:src="@drawable/ic_scan"
+                android:src="@drawable/ic_settings"
                 app:tint="#FFFFFF"
                 android:contentDescription="Settings"/>
 

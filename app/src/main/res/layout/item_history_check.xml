@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="12dp">
+
+    <TextView
+        android:id="@+id/dateHeading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:accessibilityHeading="true"
+        android:textColor="@color/result_ink"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        tools:text="Today" />
+
+    <LinearLayout
+        android:id="@+id/historyCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_review_card"
+        android:foreground="?attr/selectableItemBackground"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:drawablePadding="7dp"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                tools:text="1 potential interaction" />
+
+            <ImageButton
+                android:id="@+id/deleteCheck"
+                style="@style/Widget.RxConflict.IconAction"
+                android:layout_marginEnd="-8dp"
+                android:src="@drawable/ic_delete"
+                android:contentDescription="@string/history_delete" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/medicineNames"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/result_ink"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            tools:text="Medicine A + Medicine B" />
+
+        <TextView
+            android:id="@+id/checkSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:textColor="#566572"
+            android:textSize="14sp"
+            tools:text="2 medicines · 3 ingredient pairs checked" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="14dp"
+            android:background="#E2EBEF" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/checkedAt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="#566572"
+                android:textSize="14sp"
+                tools:text="9:41 AM" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/viewDetails"
+                style="@style/Widget.RxConflict.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="-8dp"
+                android:text="@string/action_view_details"
+                android:textColor="#00756E"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

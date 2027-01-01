@@ -4,15 +4,42 @@
     <string name="action_more">More options</string>
     <string name="action_search">Search history</string>
     <string name="action_rescan">Rescan</string>
+    <string name="medicine_photo">Medicine label</string>
+    <string name="image_capture_failed">Could not capture the photo. Please try again.</string>
+    <string name="image_read_failed">Could not open this image. Try a different photo.</string>
+    <string name="no_label_text">No text detected. Try a clearer photo.</string>
+    <string name="ocr_failed">Could not read the label. Please try again.</string>
+    <string name="extraction_failed">Could not get medicine details. Please try again.</string>
+    <string name="medicine_not_identified">No medicine with active ingredients found. Try a clearer photo.</string>
+    <string name="no_medicine_to_review">Scan or import a medicine first.</string>
+    <string name="ingredient_count">%1$d found</string>
     <string name="action_add_side">+  Add another side</string>
     <string name="action_add_ingredient">+  Add ingredient</string>
     <string name="action_confirm_medicine">Confirm and add medicine</string>
     <string name="action_edit_ingredient_x">Edit ingredient X</string>
     <string name="action_edit_ingredient_y">Edit ingredient Y</string>
-    <string name="action_edit_medicine_a">Edit Medicine A</string>
-    <string name="action_edit_medicine_b">Edit Medicine B</string>
-    <string name="action_delete_medicine_a">Delete Medicine A</string>
-    <string name="action_delete_medicine_b">Delete Medicine B</string>
+    <string name="your_medicines">Your medicines</string>
+    <string name="medicines_subtitle">Review the medicines you want to check.</string>
+    <string name="medicines_empty">No medicines added yet.</string>
+    <string name="unnamed_medicine">Unnamed medicine</string>
+    <string name="action_edit_medicine">Edit medicine</string>
+    <string name="action_delete_medicine">Delete medicine</string>
+    <string name="details_confirmed">✓\u0020\u0020\u0020Details confirmed</string>
+    <plurals name="medicine_count">
+        <item quantity="one">%d medicine</item>
+        <item quantity="other">%d medicines</item>
+    </plurals>
+    <plurals name="ingredient_entries">
+        <item quantity="one">%d ingredient entry</item>
+        <item quantity="other">%d ingredient entries</item>
+    </plurals>
+    <string name="medicine_summary">%1$s  •  %2$s</string>
+    <string name="add_medicine_title">Add another medicine</string>
+    <string-array name="add_medicine_options">
+        <item>Scan</item>
+        <item>Import Image</item>
+        <item>Enter Manually</item>
+    </string-array>
     <string name="action_add_medicine">+  Add another medicine</string>
     <string name="action_check_interactions">Check interactions  →</string>
     <string name="action_cancel">Cancel</string>
