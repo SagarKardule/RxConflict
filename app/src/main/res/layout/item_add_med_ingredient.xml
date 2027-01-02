@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_marginBottom="15dp"
+    android:background="@drawable/bg_add_medicine_screen_card">
+
+    <!-- DELETE ICON -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:gravity="end|center_vertical">
+
+        <ImageButton
+            android:id="@+id/btnRemoveIngredient"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_add_medicine_screen_delete"
+            android:background="@android:color/transparent"
+            android:padding="8dp"
+            android:contentDescription="Delete ingredient"/>
+
+    </LinearLayout>
+
+    <!-- INGREDIENT NAME -->
+    <EditText
+        android:id="@+id/etIngredientName"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:background="@drawable/bg_add_medicine_screen_field"
+        android:padding="16dp"
+        android:hint="Ingredient name"
+        android:textSize="16sp"
+        android:textColor="#172B3A"
+        android:textColorHint="#737C88"
+        android:singleLine="true"/>
+
+    <!-- STRENGTH AND UNIT -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="14dp">
+
+        <EditText
+            android:id="@+id/etIngredientStrength"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_add_medicine_screen_field"
+            android:padding="16dp"
+            android:hint="Strength"
+            android:textSize="16sp"
+            android:inputType="numberDecimal"/>
+
+        <AutoCompleteTextView
+            android:id="@+id/etIngredientUnit"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_add_medicine_screen_field"
+            android:padding="12dp"
+            android:hint="Unit"
+            android:textSize="16sp"
+            android:inputType="none"
+            android:focusable="false"
+            android:clickable="true"
+            android:drawableEnd="@drawable/ic_add_medicine_screen_arrow"/>
+
+    </LinearLayout>
+
+    <!-- STRENGTH BASIS -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="85dp"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/bg_add_medicine_screen_field">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Strength basis"
+            android:textSize="12sp"
+            android:textColor="#687580"/>
+
+        <AutoCompleteTextView
+            android:id="@+id/etStrengthBasis"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:text="Per tablet"
+            android:textSize="16sp"
+            android:textColor="#172B3A"
+            android:inputType="none"
+            android:focusable="false"
+            android:clickable="true"
+            android:background="@android:color/transparent"
+            android:drawableEnd="@drawable/ic_add_medicine_screen_arrow"/>
+
+    </LinearLayout>
+
+</LinearLayout>

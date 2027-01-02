@@ -1,11 +1,287 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".AddIngredientActivity">
+    android:orientation="vertical"
+    android:background="#F1F6F9">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- SCROLLABLE CONTENT -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="20dp">
+
+            <!-- HEADER -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageButton
+                    android:id="@+id/btnBackIngredient"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:background="@android:color/transparent"
+                    android:src="@drawable/ic_back"
+                    android:contentDescription="Back"
+                    android:scaleType="centerInside"
+                    app:tint="#172B3A" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Add ingredient"
+                    android:textSize="23sp"
+                    android:textStyle="bold"
+                    android:textColor="#172B3A"
+                    android:layout_marginStart="10dp"/>
+
+            </LinearLayout>
+
+            <!-- DESCRIPTION -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="48dp"
+                android:text="Enter the ingredient details manually." android:textSize="16sp"
+                android:textColor="#687580"/>
+
+
+            <!-- INGREDIENT DETAILS HEADING -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ingredient details"
+                android:textSize="23sp"
+                android:textStyle="bold"
+                android:textColor="#172B3A"
+                android:layout_marginBottom="20dp"/>
+
+
+            <!-- INGREDIENT DETAILS CARD -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@drawable/bg_add_medicine_screen_field">
+
+                <!-- INGREDIENT NAME LABEL -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Ingredient name"
+                    android:textSize="14sp"
+                    android:textColor="#687580"
+                    android:layout_marginBottom="8dp"/>
+
+                <!-- INGREDIENT NAME INPUT -->
+                <EditText
+                    android:id="@+id/etNewIngredientName"
+                    android:layout_width="match_parent"
+                    android:layout_height="65dp"
+                    android:background="@drawable/bg_add_medicine_screen_field"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:hint="e.g. Paracetamol"
+                    android:textSize="16sp"
+                    android:textColor="#172B3A"
+                    android:textColorHint="#89929D"
+                    android:singleLine="true"
+                    android:inputType="textCapWords"/>
+
+
+                <!-- STRENGTH AND UNIT -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="85dp"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="18dp">
+
+                    <!-- STRENGTH -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:padding="12dp"
+                        android:background="@drawable/bg_add_medicine_screen_field">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Strength"
+                            android:textSize="14sp"
+                            android:textColor="#687580"/>
+
+                        <AutoCompleteTextView
+                            android:id="@+id/etNewStrength"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:hint="Select strength"
+                            android:textSize="15sp"
+                            android:textColor="#172B3A"
+                            android:textColorHint="#89929D"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="true"
+                            android:background="@android:color/transparent"
+                            android:drawableEnd="@drawable/ic_add_medicine_screen_arrow"/>
+
+                    </LinearLayout>
+
+
+                    <!-- UNIT -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:padding="12dp"
+                        android:layout_marginStart="12dp"
+                        android:background="@drawable/bg_add_medicine_screen_field">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Unit"
+                            android:textSize="14sp"
+                            android:textColor="#687580"/>
+
+                        <AutoCompleteTextView
+                            android:id="@+id/etNewUnit"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:hint="Select unit"
+                            android:textSize="15sp"
+                            android:textColor="#172B3A"
+                            android:textColorHint="#89929D"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="true"
+                            android:background="@android:color/transparent"
+                            android:drawableEnd="@drawable/ic_add_medicine_screen_arrow"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+                <!-- STRENGTH BASIS -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="85dp"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="12dp"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_add_medicine_screen_field">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Strength basis"
+                        android:textSize="14sp"
+                        android:textColor="#687580"/>
+
+                    <AutoCompleteTextView
+                        android:id="@+id/etNewStrengthBasis"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:hint="e.g. Per tablet"
+                        android:textSize="16sp"
+                        android:textColor="#172B3A"
+                        android:textColorHint="#89929D"
+                        android:inputType="none"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:background="@android:color/transparent"
+                        android:drawableEnd="@drawable/ic_add_medicine_screen_arrow"/>
+
+                </LinearLayout>
+
+
+                <!-- INFORMATION BOX -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="14dp"
+                    android:layout_marginTop="22dp"
+                    android:background="@drawable/bg_add_medicine_screen_info">
+
+                    <TextView
+                        android:layout_width="35dp"
+                        android:layout_height="wrap_content"
+                        android:text="ⓘ"
+                        android:textSize="25sp"
+                        android:textColor="#168B80"/>
+
+                    <View
+                        android:layout_width="2dp"
+                        android:layout_height="45dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="#168B80"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Double-check the ingredient name for accurate interaction results."
+                        android:textSize="14sp"
+                        android:textColor="#176D67"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+
+    <!-- FIXED BOTTOM BUTTON -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="20dp"
+        android:background="#F1F6F9">
+
+        <Button
+            android:id="@+id/btnSaveIngredient"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Add ingredient"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false"
+            android:background="@drawable/bg_add_medicine_screen_primary"
+            app:backgroundTint="#078F85" />
+    </LinearLayout>
+
+</LinearLayout>

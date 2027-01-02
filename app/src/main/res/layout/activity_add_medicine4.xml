@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F1F6F9">
+
+    <!-- SCROLLABLE CONTENT -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="20dp">
+
+            <!-- HEADER -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/btnAddMedicineBack"
+                    android:layout_width="45dp"
+                    android:layout_height="wrap_content"
+                    android:text="←"
+                    android:textSize="29sp"
+                    android:textColor="#172B3A"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Add medicine"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="#172B3A"/>
+
+            </LinearLayout>
+
+
+            <!-- DESCRIPTION -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="32dp"
+                android:text="Enter the details printed on your medicine label."
+                android:textSize="16sp"
+                android:textColor="#687580"/>
+
+
+            <!-- MEDICINE DETAILS -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Medicine details"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#172B3A"
+                android:layout_marginBottom="20dp"/>
+
+
+            <!-- MEDICINE NAME -->
+            <EditText
+                android:id="@+id/etAddMedicineName"
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:background="@drawable/bg_add_medicine_screen_field"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:hint="Medicine name"
+                android:textSize="16sp"
+                android:textColor="#172B3A"
+                android:textColorHint="#737C88"
+                android:singleLine="true"
+                android:inputType="textCapWords"/>
+
+
+            <!-- DOSAGE FORM -->
+            <AutoCompleteTextView
+                android:id="@+id/etDosageForm"
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_add_medicine_screen_field"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:hint="Dosage form"
+                android:textSize="16sp"
+                android:textColor="#172B3A"
+                android:textColorHint="#737C88"
+                android:inputType="none"
+                android:focusable="false"
+                android:clickable="true"
+                android:drawableEnd="@drawable/ic_add_medicine_screen_arrow"/>
+
+
+            <!-- ACTIVE INGREDIENTS -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="55dp"
+                android:layout_marginBottom="20dp"
+                android:text="Active ingredients"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#172B3A"/>
+
+
+            <!-- INGREDIENT CARDS CONTAINER -->
+            <!-- INGREDIENT CARDS CONTAINER -->
+            <LinearLayout
+                android:id="@+id/ingredientContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- INGREDIENT CARD -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:background="@drawable/bg_add_medicine_screen_field">
+
+                    <!-- DELETE BUTTON -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:gravity="end|center_vertical"
+                        android:text="🗑"
+                        android:textSize="22sp"/>
+
+                    <!-- INGREDIENT NAME -->
+                    <EditText
+                        android:id="@+id/etIngredientName"
+                        android:layout_width="match_parent"
+                        android:layout_height="65dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_add_medicine_screen_field"
+                        android:padding="16dp"
+                        android:hint="Ingredient name"
+                        android:textSize="16sp"/>
+
+                    <!-- STRENGTH AND UNIT -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="65dp"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="15dp">
+
+                        <!-- STRENGTH -->
+                        <EditText
+                            android:id="@+id/etStrength"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_add_medicine_screen_field"
+                            android:hint="Strength"
+                            android:padding="15dp"
+                            android:inputType="numberDecimal"
+                            android:textSize="16sp"/>
+
+                        <!-- UNIT -->
+                        <AutoCompleteTextView
+                            android:id="@+id/etUnit"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:background="@drawable/bg_add_medicine_screen_field"
+                            android:hint="Unit"
+                            android:padding="15dp"
+                            android:textSize="16sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="true"
+                            android:drawableEnd="@drawable/ic_add_medicine_screen_arrow"/>
+
+                    </LinearLayout>
+
+                    <!-- STRENGTH BASIS -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="85dp"
+                        android:orientation="vertical"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="12dp"
+                        android:layout_marginTop="18dp"
+                        android:background="@drawable/bg_add_medicine_screen_field">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Strength basis"
+                            android:textSize="14sp"
+                            android:textColor="#737C88"/>
+
+                        <AutoCompleteTextView
+                            android:id="@+id/etStrengthBasis"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:hint="Per tablet"
+                            android:textSize="16sp"
+                            android:textColor="#172B3A"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="true"
+                            android:background="@android:color/transparent"
+                            android:drawableEnd="@drawable/ic_add_medicine_screen_arrow"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- ADD ANOTHER INGREDIENT -->
+            <TextView
+                android:id="@+id/btnAddAnotherIngredient"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="3dp"
+                android:background="@drawable/bg_add_medicine_screen_outline"
+                android:gravity="center"
+                android:text="+   Add another ingredient"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#168B80"
+                android:clickable="true"
+                android:focusable="true"/>
+
+
+            <!-- INFORMATION BOX -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="16dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_add_medicine_screen_info">
+
+                <TextView
+                    android:layout_width="38dp"
+                    android:layout_height="wrap_content"
+                    android:text="ⓘ"
+                    android:textSize="25sp"
+                    android:textColor="#176D67"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Check the details against the original packaging before adding this medicine."
+                    android:textSize="14sp"
+                    android:textColor="#176D67"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+
+    <!-- FIXED BOTTOM BUTTON -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="20dp"
+        android:background="#F1F6F9">
+
+        <TextView
+            android:id="@+id/btnSaveMedicine"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="@drawable/bg_add_medicine_screen_primary"
+            android:gravity="center"
+            android:text="Add medicine"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:clickable="true"
+            android:focusable="true"/>
+
+    </LinearLayout>
+
+</LinearLayout>
